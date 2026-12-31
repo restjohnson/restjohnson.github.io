@@ -182,7 +182,45 @@ tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 .shots img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:var(--r)}
 .shots figcaption{padding-top:.8rem;font-size:.9375rem;line-height:1.45;color:var(--grey);max-width:32rem}
 
+/* Interactive parts, switched on by site.js */
+[hidden]{display:none!important}
+button{font:inherit;letter-spacing:inherit}
+.btn{cursor:pointer}
+.btn.copy{min-width:8.75rem}
+.steps li,.tint .steps li,.tint .steps li:last-child{padding:0;background:none;color:inherit}
+.steps button{width:100%;padding:1.25rem 1.25rem 1.4rem;border:0;border-radius:1.125rem;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:background .25s,color .25s,transform .3s var(--ease),box-shadow .3s var(--ease)}
+.steps button:active{transform:scale(.97)}
+.steps button:focus-visible{border-radius:1.125rem}
+.steps [aria-pressed=true]{background:var(--red);color:#fff}
+@media(hover:hover){.steps button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.1)}}
+@media(min-width:52.01rem){
+  .steps{display:grid}
+  .steps button span{display:none}
+  .step-note,.steps .loop{grid-area:2/1}
+  .step-note{align-self:start;max-width:62%;padding-top:1.4rem;font-size:clamp(1.1875rem,1.8vw,1.375rem);font-weight:560;letter-spacing:-.02em}
+}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
+.filters button{min-height:2.75rem;padding:.4rem 1.1rem;border:0;border-radius:99rem;background:var(--tint);color:var(--ink);font-size:.9375rem;font-weight:560;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+.filters button:hover{background:#e6e6ea}
+.filters button:active{transform:scale(.96)}
+.filters button:focus-visible{border-radius:99rem}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.filters small{margin-left:.2rem;font-size:.8125rem;opacity:.75}
+.js .grp{cursor:pointer;transition:opacity .25s;outline:none}
+.grp:focus-visible rect{fill:rgba(208,2,31,.07)}
+.picked .grp{opacity:.22}.picked .grp.on{opacity:1}
+.chart-note{margin-top:1.75rem;min-height:1.55em;font-weight:560}
+.chart .dots{margin-top:.9rem}
+.case .fig .chart-note{margin-top:0}
+
 @media(max-width:52rem){
+  .step-note{display:none}
+  .steps li{padding:0!important}
+  .steps button{padding:1rem 1.25rem}
+  .steps button span{display:none}
+  .steps [aria-pressed=true] span{display:block;color:#fff}
+  .chart-note{position:sticky;top:3.5rem;z-index:1;min-height:4.3em;padding-block:.6rem;background:#fff}
+  .chart .dots{margin-top:.3rem}
   .js .menu{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.7rem;padding:0;border:0;background:none;color:inherit;cursor:pointer}
   .menu i{grid-area:1/1;width:1.125rem;height:1.5px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease)}
   .menu i:first-child{transform:translateY(-3.5px)}.menu i:last-child{transform:translateY(3.5px)}
