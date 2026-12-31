@@ -37,8 +37,10 @@ a:hover .arrow::after,a.arrow:hover::after{left:.25em}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.bar{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}}
 .bar>.pad{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem}
 .bar a{text-decoration:none;font-size:.9375rem}
-.brand{font-weight:640;transition:opacity .3s,color .2s}
-.at-top .brand:not(:focus-visible){opacity:0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:640}
+.brand span{transition:opacity .3s}
+.logo{width:2.25rem;height:2.25rem;flex:none}
+.at-top .brand:not(:focus-visible) span{opacity:0}
 .bar ul{display:flex;align-items:center;gap:.25rem}
 .bar li a{display:block;padding:.45rem .7rem;border-radius:99rem;color:#424245;transition:background .2s,color .2s}
 .bar li a:hover{background:rgba(0,0,0,.06);color:var(--ink)}
